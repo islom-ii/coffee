@@ -1,0 +1,1645 @@
+{
+  "branches/osh_center": {
+    "name": "FoodPoint · Центр",
+    "address": "Ош, Ленина, 214",
+    "openAt": "10:00",
+    "closeAt": "23:00",
+    "tables": [
+      {
+        "no": 1,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 2,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 3,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 4,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 5,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 6,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 7,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 8,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 9,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 10,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 11,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 12,
+        "seats": 6,
+        "floor": 2
+      }
+    ],
+    "deliveryZones": [
+      {
+        "name": "Центр",
+        "price": 80,
+        "minOrder": 300
+      },
+      {
+        "name": "Юг",
+        "price": 120,
+        "minOrder": 500
+      }
+    ]
+  },
+  "branches/osh_south": {
+    "name": "FoodPoint · Юг",
+    "address": "Ош, Курманжан Датка, 100",
+    "openAt": "10:00",
+    "closeAt": "23:00",
+    "tables": [
+      {
+        "no": 1,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 2,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 3,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 4,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 5,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 6,
+        "seats": 6,
+        "floor": 1
+      },
+      {
+        "no": 7,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 8,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 9,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 10,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 11,
+        "seats": 6,
+        "floor": 2
+      },
+      {
+        "no": 12,
+        "seats": 6,
+        "floor": 2
+      }
+    ],
+    "deliveryZones": [
+      {
+        "name": "Центр",
+        "price": 80,
+        "minOrder": 300
+      },
+      {
+        "name": "Юг",
+        "price": 120,
+        "minOrder": 500
+      }
+    ]
+  },
+  "categories/pizza": {
+    "order": 0,
+    "name": "Пицца",
+    "isHidden": false
+  },
+  "categories/burgers": {
+    "order": 1,
+    "name": "Бургеры",
+    "isHidden": false
+  },
+  "categories/sushi": {
+    "order": 2,
+    "name": "Суши",
+    "isHidden": false
+  },
+  "categories/bakery": {
+    "order": 3,
+    "name": "Выпечка",
+    "isHidden": false
+  },
+  "categories/drinks": {
+    "order": 4,
+    "name": "Напитки",
+    "isHidden": false
+  },
+  "categories/desserts": {
+    "order": 5,
+    "name": "Десерты",
+    "isHidden": false
+  },
+  "dishes/1": {
+    "title": "Пепперони",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/pizza.jpg",
+    "price": 590,
+    "weight": 450,
+    "tags": [
+      "hit"
+    ],
+    "order": 0,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/2": {
+    "title": "Бургер Smash",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/burger.jpg",
+    "price": 460,
+    "weight": 340,
+    "tags": [
+      "hit"
+    ],
+    "order": 1,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/3": {
+    "title": "Дабл Чикен",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/chicken_burger.jpg",
+    "price": 410,
+    "weight": 310,
+    "tags": [
+      "hit"
+    ],
+    "order": 2,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/4": {
+    "title": "Лимонад Мята",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/lemonade.jpg",
+    "price": 180,
+    "weight": 400,
+    "tags": [
+      "hit"
+    ],
+    "order": 3,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/5": {
+    "title": "Чизкейк",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/cheesecake.jpg",
+    "price": 290,
+    "weight": 160,
+    "tags": [
+      "hit"
+    ],
+    "order": 4,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/sushi_set": {
+    "title": "Суши-сет Филадельфия",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/sushi.jpg",
+    "price": 780,
+    "weight": 360,
+    "tags": [],
+    "order": 5,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/samsa_meat": {
+    "title": "Самса с говядиной",
+    "categoryId": "bakery",
+    "asset": "assets/dishes/samsa.jpg",
+    "price": 140,
+    "weight": 190,
+    "tags": [],
+    "order": 6,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/coffee_latte": {
+    "title": "Кофе Латте",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/coffee.jpg",
+    "price": 210,
+    "weight": 300,
+    "tags": [],
+    "order": 7,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cheesecake_ny": {
+    "title": "Чизкейк Нью-Йорк",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/ny.png",
+    "price": 320,
+    "weight": 165,
+    "tags": [],
+    "order": 8,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/berry_pie": {
+    "title": "Пирог Ягодный",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/pie.jpg",
+    "price": 280,
+    "weight": 180,
+    "tags": [],
+    "order": 9,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/choco_cake": {
+    "title": "Торт Шоколадный",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/cake.jpg",
+    "price": 340,
+    "weight": 175,
+    "tags": [],
+    "order": 10,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/tea_pot": {
+    "title": "Чай Авторский",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/tea.jpg",
+    "price": 190,
+    "weight": 500,
+    "tags": [],
+    "order": 11,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/orange_juice": {
+    "title": "Сок Апельсиновый",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/juice.jpg",
+    "price": 170,
+    "weight": 330,
+    "tags": [],
+    "order": 12,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_0": {
+    "title": "Маргарита",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/menu_0.png",
+    "price": 530,
+    "weight": 450,
+    "tags": [],
+    "order": 13,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_1": {
+    "title": "Четыре сыра",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/menu_1.png",
+    "price": 680,
+    "weight": 510,
+    "tags": [],
+    "order": 14,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_2": {
+    "title": "Курица и грибы",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/menu_2.png",
+    "price": 640,
+    "weight": 540,
+    "tags": [],
+    "order": 15,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_3": {
+    "title": "Мясная BBQ",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/menu_3.png",
+    "price": 750,
+    "weight": 610,
+    "tags": [],
+    "order": 16,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_4": {
+    "title": "Овощная с фетой",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/menu_4.png",
+    "price": 590,
+    "weight": 480,
+    "tags": [],
+    "order": 17,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_5": {
+    "title": "Сырный бортик",
+    "categoryId": "pizza",
+    "asset": "assets/dishes/menu_5.png",
+    "price": 710,
+    "weight": 550,
+    "tags": [],
+    "order": 18,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "size",
+        "title": "Диаметр",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "id": "s25",
+            "title": "25 см",
+            "price": 0
+          },
+          {
+            "id": "s30",
+            "title": "30 см",
+            "price": 90
+          },
+          {
+            "id": "s35",
+            "title": "35 см",
+            "price": 170
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_6": {
+    "title": "Чизбургер с чеддером",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/menu_6.png",
+    "price": 490,
+    "weight": 310,
+    "tags": [],
+    "order": 19,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_7": {
+    "title": "Двойной BBQ",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/menu_7.png",
+    "price": 620,
+    "weight": 420,
+    "tags": [],
+    "order": 20,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_8": {
+    "title": "Острый чикен",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/menu_8.png",
+    "price": 440,
+    "weight": 300,
+    "tags": [
+      "spicy"
+    ],
+    "order": 21,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_9": {
+    "title": "Грибной бургер",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/menu_9.png",
+    "price": 520,
+    "weight": 330,
+    "tags": [],
+    "order": 22,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_10": {
+    "title": "Чикен терияки",
+    "categoryId": "burgers",
+    "asset": "assets/dishes/menu_10.png",
+    "price": 470,
+    "weight": 310,
+    "tags": [],
+    "order": 23,
+    "isHidden": false,
+    "modifierGroups": [
+      {
+        "id": "extra",
+        "type": "multi",
+        "title": "Добавки и пожелания",
+        "required": false,
+        "options": [
+          {
+            "id": "cheese",
+            "title": "Сыр",
+            "price": 60
+          },
+          {
+            "id": "bacon",
+            "title": "Бекон",
+            "price": 90
+          },
+          {
+            "id": "onion",
+            "title": "Без лука",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_11": {
+    "title": "Калифорния",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/menu_11.png",
+    "price": 490,
+    "weight": 240,
+    "tags": [],
+    "order": 24,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_12": {
+    "title": "Лосось и авокадо",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/menu_12.png",
+    "price": 540,
+    "weight": 250,
+    "tags": [],
+    "order": 25,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_13": {
+    "title": "Креветка темпура",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/menu_13.png",
+    "price": 470,
+    "weight": 260,
+    "tags": [],
+    "order": 26,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_14": {
+    "title": "Маки с огурцом",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/menu_14.png",
+    "price": 350,
+    "weight": 190,
+    "tags": [
+      "vegan"
+    ],
+    "order": 27,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/tree_set": {
+    "title": "Сет «Ёлка» · 32 шт.",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/menu_15.png",
+    "price": 1490,
+    "weight": 920,
+    "tags": [],
+    "order": 28,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_16": {
+    "title": "Сет на двоих",
+    "categoryId": "sushi",
+    "asset": "assets/dishes/menu_16.png",
+    "price": 990,
+    "weight": 620,
+    "tags": [],
+    "order": 29,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_17": {
+    "title": "Самса с тыквой",
+    "categoryId": "bakery",
+    "asset": "assets/dishes/menu_17.png",
+    "price": 120,
+    "weight": 150,
+    "tags": [],
+    "order": 30,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_18": {
+    "title": "Самса с курицей",
+    "categoryId": "bakery",
+    "asset": "assets/dishes/menu_18.png",
+    "price": 130,
+    "weight": 160,
+    "tags": [],
+    "order": 31,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_19": {
+    "title": "Самса с бараниной",
+    "categoryId": "bakery",
+    "asset": "assets/dishes/menu_19.png",
+    "price": 160,
+    "weight": 175,
+    "tags": [],
+    "order": 32,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_20": {
+    "title": "Самса с сыром",
+    "categoryId": "bakery",
+    "asset": "assets/dishes/menu_20.png",
+    "price": 150,
+    "weight": 155,
+    "tags": [],
+    "order": 33,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_21": {
+    "title": "Пряный капучино",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/menu_21.png",
+    "price": 230,
+    "weight": 300,
+    "tags": [],
+    "order": 34,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_22": {
+    "title": "Карамельный латте",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/menu_22.png",
+    "price": 260,
+    "weight": 350,
+    "tags": [],
+    "order": 35,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_23": {
+    "title": "Чай с имбирём и мёдом",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/menu_23.png",
+    "price": 220,
+    "weight": 450,
+    "tags": [],
+    "order": 36,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_24": {
+    "title": "Мандариновый фреш",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/menu_24.png",
+    "price": 210,
+    "weight": 300,
+    "tags": [],
+    "order": 37,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_25": {
+    "title": "Лимонад груша и лайм",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/menu_25.png",
+    "price": 230,
+    "weight": 400,
+    "tags": [
+      "new"
+    ],
+    "order": 38,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_26": {
+    "title": "Яблочный пирог с корицей",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/menu_26.png",
+    "price": 260,
+    "weight": 170,
+    "tags": [
+      "new"
+    ],
+    "order": 39,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_27": {
+    "title": "Брауни с орехами",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/menu_27.png",
+    "price": 310,
+    "weight": 145,
+    "tags": [
+      "new"
+    ],
+    "order": 40,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_28": {
+    "title": "Ванильный чизкейк",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/menu_28.png",
+    "price": 330,
+    "weight": 160,
+    "tags": [
+      "new"
+    ],
+    "order": 41,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/winter_29": {
+    "title": "Торт «Зимняя ночь»",
+    "categoryId": "desserts",
+    "asset": "assets/dishes/menu_29.png",
+    "price": 360,
+    "weight": 180,
+    "tags": [
+      "new"
+    ],
+    "order": 42,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "promoCodes/CAFE10": {
+    "type": "percent",
+    "value": 10,
+    "minOrder": 300,
+    "usageLimit": 100,
+    "usedBy": [],
+    "usedCount": 0,
+    "validTo": 1893456000000
+  },
+  "dishes/espresso": {
+    "title": "Эспрессо",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_espresso.png",
+    "price": 120,
+    "weight": 60,
+    "tags": [],
+    "order": 43,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/americano": {
+    "title": "Американо",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_americano.png",
+    "price": 150,
+    "weight": 240,
+    "tags": [],
+    "order": 44,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cappuccino": {
+    "title": "Капучино",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_cappuccino.png",
+    "price": 190,
+    "weight": 250,
+    "tags": [],
+    "order": 45,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/flat_white": {
+    "title": "Флэт уайт",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_flat_white.png",
+    "price": 210,
+    "weight": 200,
+    "tags": [],
+    "order": 46,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/mocha": {
+    "title": "Мокко",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_mocha.png",
+    "price": 240,
+    "weight": 300,
+    "tags": [],
+    "order": 47,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/ice_latte": {
+    "title": "Айс-латте",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_ice_latte.png",
+    "price": 230,
+    "weight": 350,
+    "tags": [],
+    "order": 48,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cold_brew": {
+    "title": "Колд брю",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_cold_brew.png",
+    "price": 210,
+    "weight": 300,
+    "tags": [],
+    "order": 49,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_apple": {
+    "title": "Яблочный сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_apple.png",
+    "price": 140,
+    "weight": 300,
+    "tags": [],
+    "order": 50,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_pineapple": {
+    "title": "Ананасовый сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_pineapple.png",
+    "price": 160,
+    "weight": 300,
+    "tags": [],
+    "order": 51,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_cherry": {
+    "title": "Вишнёвый сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_cherry.png",
+    "price": 160,
+    "weight": 300,
+    "tags": [],
+    "order": 52,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_grape": {
+    "title": "Виноградный сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_grape.png",
+    "price": 150,
+    "weight": 300,
+    "tags": [],
+    "order": 53,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_mango": {
+    "title": "Манговый сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_mango.png",
+    "price": 180,
+    "weight": 300,
+    "tags": [],
+    "order": 54,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_peach": {
+    "title": "Персиковый сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_peach.png",
+    "price": 150,
+    "weight": 300,
+    "tags": [],
+    "order": 55,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_pomegranate": {
+    "title": "Гранатовый сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_pomegranate.png",
+    "price": 190,
+    "weight": 300,
+    "tags": [],
+    "order": 56,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_carrot": {
+    "title": "Морковный фреш",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_carrot.png",
+    "price": 170,
+    "weight": 300,
+    "tags": [],
+    "order": 57,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/juice_multi": {
+    "title": "Мультифруктовый сок",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_juice_multi.png",
+    "price": 160,
+    "weight": 300,
+    "tags": [],
+    "order": 58,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cola": {
+    "title": "Coca-Cola",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_cola.png",
+    "price": 120,
+    "weight": 330,
+    "tags": [],
+    "order": 59,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cola_zero": {
+    "title": "Coca-Cola Zero",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_cola_zero.png",
+    "price": 120,
+    "weight": 330,
+    "tags": [],
+    "order": 60,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cola_cherry": {
+    "title": "Coca-Cola Cherry",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_cola_cherry.png",
+    "price": 150,
+    "weight": 330,
+    "tags": [],
+    "order": 61,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/cola_vanilla": {
+    "title": "Coca-Cola Vanilla",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_cola_vanilla.png",
+    "price": 150,
+    "weight": 330,
+    "tags": [],
+    "order": 62,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/pepsi": {
+    "title": "Pepsi",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_pepsi.png",
+    "price": 120,
+    "weight": 330,
+    "tags": [],
+    "order": 63,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/pepsi_max": {
+    "title": "Pepsi Max",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_pepsi_max.png",
+    "price": 130,
+    "weight": 330,
+    "tags": [],
+    "order": 64,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/pepsi_lime": {
+    "title": "Pepsi Lime",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_pepsi_lime.png",
+    "price": 140,
+    "weight": 330,
+    "tags": [],
+    "order": 65,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/fanta": {
+    "title": "Fanta Orange",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_fanta.png",
+    "price": 120,
+    "weight": 330,
+    "tags": [],
+    "order": 66,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/fanta_lemon": {
+    "title": "Fanta Lemon",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_fanta_lemon.png",
+    "price": 140,
+    "weight": 330,
+    "tags": [],
+    "order": 67,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/fanta_grape": {
+    "title": "Fanta Grape",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_fanta_grape.png",
+    "price": 150,
+    "weight": 330,
+    "tags": [],
+    "order": 68,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/fanta_exotic": {
+    "title": "Fanta Exotic",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_fanta_exotic.png",
+    "price": 150,
+    "weight": 330,
+    "tags": [],
+    "order": 69,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  },
+  "dishes/sprite": {
+    "title": "Sprite",
+    "categoryId": "drinks",
+    "asset": "assets/dishes/drink_sprite.png",
+    "price": 120,
+    "weight": 330,
+    "tags": [],
+    "order": 70,
+    "isHidden": false,
+    "modifierGroups": [],
+    "description": "Демонстрационное меню",
+    "allergens": []
+  }
+}

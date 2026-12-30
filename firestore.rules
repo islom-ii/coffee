@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function logged(){return request.auth!=null && request.auth.token.firebase.sign_in_provider=='custom'
+    && request.auth.token.foodpoint==true;}
+  function self(id){return logged() && request.auth.uid==id;}
+  function profile(){return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;}
+  function role(r){return logged() && request.auth.token.role==r && profile().role==r
+    && (r=='guest'||request.auth.token.branchId==profile().branchId);}
+  function staff(branch){return logged() && profile().role!='guest' && profile().branchId==branch;}
+  function manager(branch){return role('admin') && profile().branchId==branch;}
+  match /users/{uid}{
+   allow read: if self(uid) || manager(resource.data.branchId);
+   allow update: if self(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','notifySettings','fcmTokens']);
+   match /addresses/{address}{allow read,write: if self(uid);}
+  }
+  match /branches/{id}{
+   allow read: if true;
+   match /stopList/{dish}{allow read: if true; allow write: if manager(id);}
+  }
+  match /dishes/{id}{allow read: if true;allow write: if role('admin');}
+  match /categories/{id}{allow read: if true; allow write: if role('admin');}
+  match /orders/{id}{
+   allow read: if self(resource.data.guestId) || manager(resource.data.branchId) ||
+    (role('courier') && staff(resource.data.branchId) && resource.data.courierId==request.auth.uid);
+  }
+  match /kitchenTickets/{id}{
+   allow read: if role('kitchen') && staff(resource.data.branchId);
+  }
+  match /deliveryCalls/{id}{
+   allow read: if role('courier') && staff(resource.data.branchId);
+  }
+  match /bookings/{id}{allow read: if self(resource.data.guestId)||manager(resource.data.branchId);}
+  match /locks/{id}{allow read: if logged();}
+  match /reviews/{id}{allow read: if self(resource.data.guestId)||manager(resource.data.branchId);}
+  match /bonusHistory/{id}{allow read: if self(resource.data.uid);}
+  match /promoCodes/{id}{allow read,write: if role('admin');}
+ }
+}

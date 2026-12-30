@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodPoint · Кухня</title>
+<style>
+*{box-sizing:border-box}body{background:#101412;color:#f6f7f5;font:16px -apple-system,BlinkMacSystemFont,sans-serif;margin:0;padding:30px 4vw}
+header,nav,summary,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header b{font-size:23px;letter-spacing:-1px}header b span,.green{color:#bdf576}
+small,p,summary{color:#a1afa5}h1{font-size:clamp(32px,4vw,56px);letter-spacing:-1.8px;line-height:1;margin:28px 0 22px}
+button,summary{cursor:pointer}button{border:0;border-radius:24px;padding:12px 18px;color:white;background:#2a322d;font:inherit;font-weight:550}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.5}details,article{border:1px solid #313b34;border-radius:22px;padding:21px;background:#1b211d}
+details{margin:20px 0}summary{font-weight:600}summary span{color:#bdf576}.code{background:#101412;padding:12px 18px;border-radius:14px;flex:1}
+.code b{display:block;font:600 25px ui-monospace,monospace;margin-top:8px;letter-spacing:1px}.row{margin-top:17px}nav{justify-content:start;margin:16px 0 22px}
+.active,article button{background:#bdf576;color:#142013}article button{width:100%;margin-top:10px}article{display:flex;flex-direction:column}
+article .row{margin:0}article b{font-size:24px}article section{flex:auto;padding:8px 0 15px;line-height:1.65}
+#tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(318px,100%),1fr));gap:16px}
+.status{color:#ffbf73;font-size:14px;font-weight:650}.new{border-color:#bdf576}#empty{padding:55px 20px;text-align:center;color:#adbaaf;border:1px dashed #39443d;border-radius:20px}
+#err{color:#ffbb87}#tables{color:#bdf576}#conn{font-size:14px}#online{font-size:14px}#notify{font-size:14px}
+</style>
+<header><b>Food<span>Point</span>　<small>Кухня</small></b><span id="conn">Подключение…</span><button id="notify">Включить звук и уведомления</button></header>
+<details open><summary>Телефоны в одной сети Wi-Fi <span>Показать / скрыть коды</span></summary>
+<p>Откройте «Кафе по Wi-Fi» на телефоне. Укажите адрес Mac и код своей роли. Коды сотрудников показывайте только им.</p>
+<div class="row" id="codes"></div><p id="online"></p></details>
+<header><h1>Заказы на смене</h1><span id="tables"></span></header>
+<nav></nav><p id="err" role="alert"></p><div id="tickets"></div><div id="empty">Ожидаем первый заказ. Новые заказы появятся здесь автоматически.</div>
+<script>
+const el=id=>document.getElementById(id), key=location.hash.slice(1)||sessionStorage.kitchen;
+if(key){sessionStorage.kitchen=key;history.replaceState(null,'','/')}
+let version=-1,rows=[],filter=0,audio,busy=false;
+const stages=['Новый заказ','Готовится','Готов','Поиск курьера','Курьер принял','В пути','У гостя','Завершён'];
+function seat(n){return 'Стол '+Math.ceil(n/4)+' · место '+((n-1)%4+1)}
+function place(o){return o.seat?seat(o.seat):o.mode==='delivery'?'Доставка':'Самовывоз'}
+function tag(parent,type,text,cls=''){const t=document.createElement(type);t.textContent=text;t.className=cls;parent.append(t);return t}
+function alertOrder(o){
+ const title='Новый заказ №'+o.number+' · '+place(o);
+ if(audio){const osc=audio.createOscillator(),amp=audio.createGain();osc.frequency.value=880;osc.connect(amp);amp.connect(audio.destination);
+ amp.gain.setValueAtTime(.12,audio.currentTime);amp.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45);osc.start();osc.stop(audio.currentTime+.5)}
+ if('Notification' in window && Notification.permission==='granted'){try{new Notification(title,{body:o.lines.join(', ')})}catch{}}
+}
+el('notify').onclick=async()=>{
+ audio=audio||new AudioContext();await audio.resume();el('notify').textContent='Звук включён';
+ if('Notification' in window){try{if(await Notification.requestPermission()==='granted')el('notify').textContent='Звук и уведомления включены'}catch{}}
+};
+function render(){
+ const nav=document.querySelector('nav'),box=el('tickets');nav.replaceChildren();box.replaceChildren();
+ const lists=[rows.filter(o=>o.stage<3),rows.filter(o=>o.stage>=3&&o.stage<7),rows.filter(o=>o.stage===7)];
+ ['На кухне','На доставке','Завершены'].forEach((s,i)=>{
+ const b=tag(nav,'button',s+' · '+lists[i].length,i===filter?'active':'');b.onclick=()=>{filter=i;render()}});
+ el('empty').hidden=!!lists[filter].length;el('empty').textContent=rows.length?'В этом разделе пока нет заказов.':'Ожидаем первый заказ. Новые заказы появятся здесь автоматически.';
+ for(const o of lists[filter]){
+ const a=tag(box,'article','',o.stage===0?'new':'');const r=tag(a,'div','','row');
+ tag(r,'b','№'+o.number);tag(r,'span',stages[o.stage],'status');
+ tag(a,'h3',place(o));const section=tag(a,'section','');for(const line of o.lines)tag(section,'div',line);
+ tag(a,'small',new Date(o.ts*1000).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+'　·　'+o.total+' сом');
+ if(o.action){const btn=tag(a,'button',o.action);btn.disabled=busy;btn.onclick=async()=>{if(busy)return;busy=true;btn.disabled=true;
+ try{update(await call('act',{number:o.number,stage:o.stage}));el('err').textContent=''}catch(e){el('err').textContent=e.message}finally{busy=false;render()}}}
+ }
+}
+function update(s){
+ if(s.version<version)return;
+ el('conn').textContent='● На связи';el('conn').className='green';
+ el('online').textContent='На связи   •   Гости '+s.online.guest+'   /   Курьеры '+s.online.courier+'   /   Повара на телефоне '+s.online.kitchen;
+ if(s.version===version)return;
+ if(version>=0)for(const o of s.orders)if(!rows.some(r=>r.number===o.number)){filter=0;alertOrder(o)}
+ version=s.version;rows=s.orders;
+ const box=el('codes');box.replaceChildren();
+ for(const [label,code] of [['Адрес Mac',s.host],['Гость',s.codes.guest],['Курьер',s.codes.courier],['Кухня',s.codes.kitchen]]){
+ const node=tag(box,'div',label,'code');tag(node,'b',code)}
+ el('tables').textContent=s.seats.length?'Бронь · '+s.seats.map(seat).join('  /  '):'Свободно 32 места';render()
+}
+async function call(path,data){
+ const res=await fetch('/'+path,{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const s=await res.json();if(!res.ok)throw Error(s.error);return s
+}
+async function listen(){
+ for(;;){try{update(await call('watch',{version}))}catch(e){el('conn').className='';el('conn').textContent='Нет связи • Откройте окно текущей смены';await new Promise(r=>setTimeout(r,2200))}}
+}
+listen()
+</script></html>

@@ -1,0 +1,53 @@
+{
+  "rules": {
+    "support": {
+      "$branch": {
+        ".read": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && auth.token.role=='admin' && auth.token.branchId==$branch",
+        "$guest": {
+          ".read": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch))",
+          "messages": {
+            ".indexOn": [
+              "createdAt"
+            ],
+            "$message": {
+              ".write": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch)) && !data.exists() && newData.child('senderId').val()==auth.uid",
+              ".validate": "newData.hasChildren(['senderId','createdAt']) && newData.child('createdAt').val()==now && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length<=2000))"
+            }
+          },
+          "read": {
+            "$uid": {
+              ".write": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch)) && auth.uid==$uid",
+              ".validate": "newData.isNumber() && newData.val()==now"
+            }
+          }
+        }
+      }
+    },
+    "typing": {
+      "$branch": {
+        "$guest": {
+          ".read": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch))",
+          "$uid": {
+            ".write": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch)) && auth.uid==$uid",
+            ".validate": "newData.val()==true"
+          }
+        }
+      }
+    },
+    "presence": {
+      "$branch": {
+        "$guest": {
+          ".read": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch))",
+          "$uid": {
+            ".write": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && (auth.uid==$guest || (auth.token.role=='admin' && auth.token.branchId==$branch)) && auth.uid==$uid"
+          }
+        }
+      }
+    },
+    "kitchenPing": {
+      "$branch": {
+        ".read": "auth!=null && auth.token.firebase.sign_in_provider=='custom' && auth.token.foodpoint==true && auth.token.branchId==$branch && auth.token.role=='kitchen'"
+      }
+    }
+  }
+}

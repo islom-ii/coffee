@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function verified(){return request.auth!=null && request.auth.token.firebase.sign_in_provider=='custom' && request.auth.token.foodpoint==true;}
+  function image(){return request.resource.size<5*1024*1024 && request.resource.contentType.matches('image/(jpeg|png|webp)');}
+  match /menu/{file}{allow read: if true;allow write: if verified() && request.auth.token.role=='admin' && image();}
+  match /support/{branch}/{guest}/{file}{
+   function participant(){return verified() && (request.auth.uid==guest || (request.auth.token.role=='admin' && request.auth.token.branchId==branch));}
+   allow read: if participant();
+   allow create: if participant() && image();
+  }
+ }
+}
